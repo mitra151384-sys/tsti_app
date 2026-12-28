@@ -40,10 +40,15 @@
     font-family: inherit;
     cursor: pointer;
   }
+  #counter {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #bbb;
+  }
   ul {
     list-style: none;
     padding: 0;
-    margin-top: 15px;
+    margin-top: 10px;
   }
   li {
     background: #2a2a2a;
@@ -65,6 +70,12 @@
     font-size: 12px;
     margin-top: 0;
   }
+  .clear-btn {
+    background: #e53935;
+    color: #fff;
+    margin-top: 15px;
+    font-size: 14px;
+  }
 </style>
 </head>
 <body>
@@ -75,7 +86,9 @@
   <input id="itemInput" placeholder="نام کالا را بنویس...">
   <br>
   <button onclick="addItem()">➕ ثبت کالا</button>
+  <div id="counter">۰ کالا باقی مانده</div>
   <ul id="list"></ul>
+  <button class="clear-btn" onclick="clearAll()">🗑 پاک کردن همه</button>
 </div>
 
 <script>
@@ -100,9 +113,21 @@ function toggleDone(index) {
   save();
 }
 
+function clearAll() {
+  items = [];
+  save();
+}
+
 function render() {
   const ul = document.getElementById("list");
   ul.innerHTML = "";
+
+  let remaining = 0;
+  items.forEach((item) => {
+    if (!item.done) remaining++;
+  });
+  document.getElementById("counter").textContent = remaining + " کالا باقی مانده";
+
   items.forEach((item, i) => {
     const li = document.createElement("li");
     const spanClass = item.done ? "done" : "";
