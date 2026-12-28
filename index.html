@@ -12,6 +12,7 @@
     margin: 0;
     padding: 20px;
     text-align: center;
+    overflow-x: hidden;
   }
   h1 { font-size: 20px; color: #ffeb3b; }
   .box {
@@ -58,6 +59,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+  }
+  li span {
+    max-width: 65%;
+    text-align: right;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .done {
     text-decoration: line-through;
@@ -69,6 +77,7 @@
     padding: 5px 10px;
     font-size: 12px;
     margin-top: 0;
+    flex-shrink: 0;
   }
   .clear-btn {
     background: #e53935;
@@ -126,12 +135,13 @@ function render() {
   items.forEach((item) => {
     if (!item.done) remaining++;
   });
-  document.getElementById("counter").textContent = remaining + " کالا باقی مانده";
+  document.getElementById("counter").textContent = remaining.toLocaleString("fa-IR") + " کالا باقی مانده";
 
   items.forEach((item, i) => {
     const li = document.createElement("li");
     const spanClass = item.done ? "done" : "";
-    li.innerHTML = `<span class="${spanClass}">${item.name}</span> <button class="done-btn" onclick="toggleDone(${i})">انجام شد ✔</button>`;
+    const btnLabel = item.done ? "برگردون ↺" : "انجام شد ✔";
+    li.innerHTML = `<span class="${spanClass}">${item.name}</span> <button class="done-btn" onclick="toggleDone(${i})">${btnLabel}</button>`;
     ul.appendChild(li);
   });
 }
