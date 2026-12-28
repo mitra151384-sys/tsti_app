@@ -33,7 +33,7 @@
     padding: 10px 15px;
     border-radius: 8px;
     border: none;
-    background: #00bcd4;
+    background: #ff9800;
     color: #000;
     font-weight: bold;
     font-family: inherit;
@@ -66,8 +66,8 @@
 <h1/>چک لیست خرید من </h1>
 
 <div class="box">
-  <input id="itemInput" placeholder="مثلاً: شیر بخر">
-  <button onclick="addItem()">اضافه کن</button>
+  <input id="itemInput" placeholder="...نام کالا را بنویس">
+  <button onclick="addItem()">ثبت کالا➕️</button>
   <ul id="list"></ul>
 </div>
 
@@ -98,8 +98,8 @@ function render() {
   ul.innerHTML = "";
   items.forEach((item, i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span>${item}</span> <button class="done-btn" onclick="removeItem(${i})">خریدم ✅</button>`;
-    ul.appendChild(li);
+    li.innerHTML = `<span>${item}</span> <button class="done-btn" onclick="removeItem(${i})">انجام شد✅</button>`;
+    ul.appendChid(li);
   });
 }
 
