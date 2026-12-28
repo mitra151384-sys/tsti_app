@@ -14,7 +14,7 @@
     text-align: center;
     overflow-x: hidden;
   }
-  h1 { font-size: 20px; color: #ffeb3b; }
+  h1 { font-size: 20px; color: #ffeb3b; margin-bottom: 10px; }
   .box {
     background: #1e1e1e;
     padding: 15px;
@@ -22,13 +22,14 @@
     margin-top: 20px;
   }
   input {
-    width: 80%;
+    width: 85%;
     padding: 10px;
     border-radius: 8px;
     border: 1px solid #444;
     background: #2a2a2a;
     color: #fff;
     font-family: inherit;
+    font-size: 14px;
   }
   button {
     margin-top: 10px;
@@ -40,11 +41,18 @@
     font-weight: bold;
     font-family: inherit;
     cursor: pointer;
+    font-size: 14px;
   }
   #counter {
     margin-top: 15px;
     font-size: 14px;
     color: #bbb;
+  }
+  #status {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #4fc3f7;
+    min-height: 18px;
   }
   ul {
     list-style: none;
@@ -60,6 +68,13 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+  }
+  li.empty {
+    justify-content: center;
+    color: #888;
+    font-size: 13px;
+    background: transparent;
+    border: 1px dashed #444;
   }
   li span {
     max-width: 65%;
@@ -79,11 +94,19 @@
     margin-top: 0;
     flex-shrink: 0;
   }
+  .copy-btn {
+    background: #00acc1;
+    color: #fff;
+    margin-top: 15px;
+    font-size: 13px;
+    width: 90%;
+  }
   .clear-btn {
     background: #e53935;
     color: #fff;
-    margin-top: 15px;
-    font-size: 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    width: 90%;
   }
 </style>
 </head>
@@ -92,29 +115,71 @@
 <h1>🛒 چک لیست خرید من</h1>
 
 <div class="box">
-  <input id="itemInput" placeholder="نام کالا را بنویس...">
+  <input id="itemInput" placeholder="نام کالا (چندتا را با کاما جدا کن)...">
   <br>
   <button onclick="addItem()">➕ ثبت کالا</button>
+  <div id="status"></div>
   <div id="counter">۰ کالا باقی مانده</div>
   <ul id="list"></ul>
-  <button class="clear-btn" onclick="clearAll()">🗑 پاک کردن همه</button>
+  <button class="copy-btn" onclick="copyList()">📋 کپی لیست برای ارسال در ایتا</button>
+  <br>
+  <button id="clearBtn" class="clear-btn" onclick="clearAll()">🗑 پاک کردن همه</button>
 </div>
 
 <script>
-let items = JSON.parse(localStorage.getItem("myList_v2")) || [];
+let items = JSON.parse(localStorage.getItem("myList_v3")) || [];
+let confirmClear = false;
+let clearTimer = null;
+
+function toFa(num) {
+  return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function showStatus(msg) {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  setTimeout(() => {
+    if (el.textContent === msg) el.textContent = "";
+  }, 3000);
+}
 
 function save() {
-  localStorage.setItem("myList_v2", JSON.stringify(items));
+  localStorage.setItem("myList_v3", JSON.stringify(items));
   render();
 }
 
 function addItem() {
   const input = document.getElementById("itemInput");
-  const val = input.value.trim();
-  if (val === "") return;
-  items.push({ name: val, done: false });
+  const raw = input.value.trim();
+  if (raw === "") {
+    showStatus("لطفاً نام کالا را بنویسید");
+    return;
+  }
+
+  const parts = raw.split(/[,،\n]+/).map(s => s.trim()).filter(s => s !== "");
+  let added = 0;
+  let skipped = 0;
+
+  parts.forEach(name => {
+    const exists = items.some(it => it.name === name);
+    if (exists) {
+      skipped++;
+    } else {
+      items.push({ name: name, done: false });
+      added++;
+    }
+  });
+
   input.value = "";
   save();
+
+  if (added > 0 && skipped === 0) {
+    showStatus(toFa(added) + " کالا اضافه شد ✅");
+  } else if (added > 0 && skipped > 0) {
+    showStatus(toFa(added) + " کالا اضافه شد؛ " + toFa(skipped) + " مورد تکراری بود");
+  } else {
+    showStatus("این کالا از قبل در لیست وجود دارد");
+  }
 }
 
 function toggleDone(index) {
@@ -123,8 +188,66 @@ function toggleDone(index) {
 }
 
 function clearAll() {
+  if (items.length === 0) {
+    showStatus("لیست خالی است");
+    return;
+  }
+
+  const btn = document.getElementById("clearBtn");
+
+  if (!confirmClear) {
+    confirmClear = true;
+    btn.textContent = "مطمئنی؟ دوباره بزن";
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => {
+      confirmClear = false;
+      btn.textContent = "🗑 پاک کردن همه";
+    }, 3000);
+    return;
+  }
+
+  confirmClear = false;
+  clearTimeout(clearTimer);
+  btn.textContent = "🗑 پاک کردن همه";
   items = [];
   save();
+  showStatus("لیست پاک شد");
+}
+
+function copyList() {
+  if (items.length === 0) {
+    showStatus("لیست برای کپی خالی است");
+    return;
+  }
+
+  let text = "🛒 لیست خرید من:\n";
+  items.forEach(it => {
+    text += (it.done ? "✅ " : "⬜ ") + it.name + "\n";
+  });
+  let rem = items.filter(it => !it.done).length;
+  text += "\nتعداد باقی‌مانده: " + toFa(rem);
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showStatus("لیست کپی شد؛ در چت ایتا بچسبانید ✅");
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showStatus("لیست کپی شد؛ در چت ایتا بچسبانید ✅");
+  } catch (e) {
+    showStatus("کپی انجام نشد");
+  }
+  document.body.removeChild(ta);
 }
 
 function render() {
@@ -132,10 +255,18 @@ function render() {
   ul.innerHTML = "";
 
   let remaining = 0;
-  items.forEach((item) => {
-    if (!item.done) remaining++;
+  items.forEach(it => {
+    if (!it.done) remaining++;
   });
-  document.getElementById("counter").textContent = remaining.toLocaleString("fa-IR") + " کالا باقی مانده";
+  document.getElementById("counter").textContent = toFa(remaining) + " کالا باقی مانده";
+
+  if (items.length === 0) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "لیست شما خالی است؛ اولین کالا را اضافه کنید.";
+    ul.appendChild(li);
+    return;
+  }
 
   items.forEach((item, i) => {
     const li = document.createElement("li");
@@ -145,6 +276,13 @@ function render() {
     ul.appendChild(li);
   });
 }
+
+document.getElementById("itemInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    addItem();
+  }
+});
 
 render();
 </script>
