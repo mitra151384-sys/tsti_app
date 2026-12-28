@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>چک‌لیست خرید من</title>
+<title>چک لیست خرید من</title>
 <style>
   body {
     font-family: Tahoma, sans-serif;
@@ -21,7 +21,7 @@
     margin-top: 20px;
   }
   input {
-    width: 70%;
+    width: 80%;
     padding: 10px;
     border-radius: 8px;
     border: 1px solid #444;
@@ -30,7 +30,8 @@
     font-family: inherit;
   }
   button {
-    padding: 10px 15px;
+    margin-top: 10px;
+    padding: 10px 18px;
     border-radius: 8px;
     border: none;
     background: #ff9800;
@@ -58,16 +59,18 @@
     color: #fff;
     padding: 5px 10px;
     font-size: 12px;
+    margin-top: 0;
   }
 </style>
 </head>
 <body>
 
-<h1/>چک لیست خرید من </h1>
+<h1>🛒 چک لیست خرید من</h1>
 
 <div class="box">
-  <input id="itemInput" placeholder="...نام کالا را بنویس">
-  <button onclick="addItem()">ثبت کالا➕️</button>
+  <input id="itemInput" placeholder="نام کالا را بنویس...">
+  <br>
+  <button onclick="addItem()">➕ ثبت کالا</button>
   <ul id="list"></ul>
 </div>
 
@@ -98,8 +101,8 @@ function render() {
   ul.innerHTML = "";
   items.forEach((item, i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span>${item}</span> <button class="done-btn" onclick="removeItem(${i})">انجام شد ✅</button>`;
-    ul.appendChid(li);
+    li.innerHTML = `<span>${item}</span> <button class="done-btn" onclick="removeItem(${i})">انجام شد ✔</button>`;
+    ul.appendChild(li);
   });
 }
 
