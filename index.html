@@ -54,6 +54,10 @@
     justify-content: space-between;
     align-items: center;
   }
+  .done {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
   .done-btn {
     background: #4caf50;
     color: #fff;
@@ -75,10 +79,10 @@
 </div>
 
 <script>
-let items = JSON.parse(localStorage.getItem("myList")) || [];
+let items = JSON.parse(localStorage.getItem("myList_v2")) || [];
 
 function save() {
-  localStorage.setItem("myList", JSON.stringify(items));
+  localStorage.setItem("myList_v2", JSON.stringify(items));
   render();
 }
 
@@ -86,13 +90,13 @@ function addItem() {
   const input = document.getElementById("itemInput");
   const val = input.value.trim();
   if (val === "") return;
-  items.push(val);
+  items.push({ name: val, done: false });
   input.value = "";
   save();
 }
 
-function removeItem(index) {
-  items.splice(index, 1);
+function toggleDone(index) {
+  items[index].done = !items[index].done;
   save();
 }
 
@@ -101,7 +105,8 @@ function render() {
   ul.innerHTML = "";
   items.forEach((item, i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<span>${item}</span> <button class="done-btn" onclick="removeItem(${i})">انجام شد ✔</button>`;
+    const spanClass = item.done ? "done" : "";
+    li.innerHTML = `<span class="${spanClass}">${item.name}</span> <button class="done-btn" onclick="toggleDone(${i})">انجام شد ✔</button>`;
     ul.appendChild(li);
   });
 }
