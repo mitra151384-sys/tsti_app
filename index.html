@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چک‌لیست خرید من</title>
+<style>
+  body {
+    font-family: Tahoma, sans-serif;
+    background: #121212;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 { font-size: 20px; color: #4fc3f7; }
+  .box {
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+  input {
+    width: 70%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #2a2a2a;
+    color: #fff;
+    font-family: inherit;
+  }
+  button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    background: #00bcd4;
+    color: #000;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+  }
+  li {
+    background: #2a2a2a;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .done-btn {
+    background: #4caf50;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 سلام! این اولین برنامک تستی من است</h1>
+
+<div class="box">
+  <input id="itemInput" placeholder="مثلاً: شیر بخر">
+  <button onclick="addItem()">اضافه کن</button>
+  <ul id="list"></ul>
+</div>
+
+<script>
+let items = JSON.parse(localStorage.getItem("myList")) || [];
+
+function save() {
+  localStorage.setItem("myList", JSON.stringify(items));
+  render();
+}
+
+function addItem() {
+  const input = document.getElementById("itemInput");
+  const val = input.value.trim();
+  if (val === "") return;
+  items.push(val);
+  input.value = "";
+  save();
+}
+
+function removeItem(index) {
+  items.splice(index, 1);
+  save();
+}
+
+function render() {
+  const ul = document.getElementById("list");
+  ul.innerHTML = "";
+  items.forEach((item, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${item}</span> <button class="done-btn" onclick="removeItem(${i})">خریدم ✅</button>`;
+    ul.appendChild(li);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
