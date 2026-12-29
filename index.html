@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>چک لیست خرید من</title>
 
-<!-- اسکریپت رسمی SDK ایتا -->
+<!-- کیت توسعه رسمی ایتا (SDK) -->
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 
 <style>
@@ -18,12 +18,18 @@
     text-align: center;
     overflow-x: hidden;
   }
+  #userGreeting {
+    font-size: 14px;
+    color: #4fc3f7;
+    margin-bottom: 8px;
+    min-height: 20px;
+  }
   h1 { font-size: 20px; color: #ffeb3b; margin-bottom: 10px; }
   .box {
     background: #1e1e1e;
     padding: 15px;
     border-radius: 12px;
-    margin-top: 20px;
+    margin-top: 15px;
   }
   input {
     width: 85%;
@@ -116,6 +122,8 @@
 </head>
 <body>
 
+<div id="userGreeting">در حال اتصال به حساب ایتا...</div>
+
 <h1>🛒 چک لیست خرید من</h1>
 
 <div class="box">
@@ -131,7 +139,45 @@
 </div>
 
 <script>
-let items = JSON.parse(localStorage.getItem("myList_v3")) || [];
+// --- ۱. راه‌اندازی ورود یکپارچه با ایتا (InitData) ---
+let storageKey = "myList_v4_guest";
+
+function initEitaaUser() {
+  try {
+    const webApp = window.Eitaa && window.Eitaa.WebApp ? window.Eitaa.WebApp : null;
+    const greeting = document.getElementById("userGreeting");
+
+    if (webApp) {
+      if (typeof webApp.ready === "function") {
+        webApp.ready();
+      }
+
+      const user = webApp.initDataUnsafe && webApp.initDataUnsafe.user;
+
+      if (user && user.id) {
+        const firstName = user.first_name || "کاربر";
+        const lastName = user.last_name ? (" " + user.last_name) : "";
+        greeting.textContent = "سلام، " + firstName + lastName + " 👋 (ورود خودکار با ایتا)";
+        storageKey = "myList_v4_" + String(user.id);
+        return;
+      }
+    }
+
+    greeting.textContent = "کاربر مهمان (برای ورود خودکار، برنامک را داخل ایتا باز کنید)";
+  } catch (e) {
+    const greeting = document.getElementById("userGreeting");
+    if (greeting) greeting.textContent = "کاربر مهمان";
+  }
+}
+
+// --- ۲. ذخیره و بازیابی اطلاعات ---
+let items = [];
+try {
+  items = JSON.parse(localStorage.getItem(storageKey)) || [];
+} catch (e) {
+  items = [];
+}
+
 let confirmClear = false;
 let clearTimer = null;
 
@@ -148,7 +194,9 @@ function showStatus(msg) {
 }
 
 function save() {
-  localStorage.setItem("myList_v3", JSON.stringify(items));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(items));
+  } catch (e) {}
   render();
 }
 
@@ -281,32 +329,25 @@ function render() {
   });
 }
 
-document.getElementById("itemInput").addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    addItem();
-  }
-});
-
-// --- تنظیم دکمه بازگشت ایتا (SDK) ---
+// --- ۳. مدیریت دکمه بازگشت ایتا (BackButton) ---
 function setupEitaaBackButton() {
   try {
     if (window.Eitaa && window.Eitaa.WebApp) {
       const webApp = window.Eitaa.WebApp;
 
-      if (webApp.ready) {
+      if (typeof webApp.ready === "function") {
         webApp.ready();
       }
 
       if (webApp.BackButton) {
-        // چون برنامه تک صفحه‌ای است، در صفحه اصلی دکمه بازگشت مخفی است
+        // در صفحه اصلی (تک صفحه‌ای) دکمه بازگشت مخفی است تا برنامک بسته شود
         webApp.BackButton.hide();
 
         webApp.BackButton.onClick(() => {
           if (window.history.length > 1) {
             window.history.back();
-          } else {
-            webApp.BackButton.hide();
+          } else if (typeof webApp.close === "function") {
+            webApp.close();
           }
         });
       }
@@ -316,6 +357,15 @@ function setupEitaaBackButton() {
   }
 }
 
+document.getElementById("itemInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    addItem();
+  }
+});
+
+// --- اجرای اولیه ---
+initEitaaUser();
 setupEitaaBackButton();
 render();
 </script>
