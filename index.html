@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>چک لیست خرید من</title>
+
+<!-- اسکریپت رسمی SDK ایتا -->
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+
 <style>
   body {
     font-family: Tahoma, sans-serif;
@@ -284,6 +288,35 @@ document.getElementById("itemInput").addEventListener("keydown", function(e) {
   }
 });
 
+// --- تنظیم دکمه بازگشت ایتا (SDK) ---
+function setupEitaaBackButton() {
+  try {
+    if (window.Eitaa && window.Eitaa.WebApp) {
+      const webApp = window.Eitaa.WebApp;
+
+      if (webApp.ready) {
+        webApp.ready();
+      }
+
+      if (webApp.BackButton) {
+        // چون برنامه تک صفحه‌ای است، در صفحه اصلی دکمه بازگشت مخفی است
+        webApp.BackButton.hide();
+
+        webApp.BackButton.onClick(() => {
+          if (window.history.length > 1) {
+            window.history.back();
+          } else {
+            webApp.BackButton.hide();
+          }
+        });
+      }
+    }
+  } catch (e) {
+    // در مرورگر عادی خطا ندهد
+  }
+}
+
+setupEitaaBackButton();
 render();
 </script>
 </body>
