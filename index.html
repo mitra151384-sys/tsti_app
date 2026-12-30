@@ -3,250 +3,728 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>چک لیست خرید من</title>
+<title>دستیار هوشمند خرید من</title>
 
-<!-- کیت توسعه رسمی ایتا (SDK) -->
+<!-- کیت توسعه رسمی ایتا -->
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 
 <style>
+  :root {
+    --bg: #121629;
+    --card: #1e2238;
+    --card2: #272c47;
+    --accent: #ffb300;
+    --blue: #29b6f6;
+    --green: #43a047;
+    --red: #e53935;
+    --text: #f5f6fa;
+    --muted: #a4b0be;
+    --border: #333a5c;
+  }
+  * { box-sizing: border-box; }
   body {
     font-family: Tahoma, sans-serif;
-    background: #1a1a2e;
-    color: #fff;
+    background: var(--bg);
+    color: var(--text);
     margin: 0;
-    padding: 20px;
+    padding: 14px 12px 30px;
     text-align: center;
     overflow-x: hidden;
   }
-  #userGreeting {
-    font-size: 14px;
-    color: #4fc3f7;
-    margin-bottom: 8px;
-    min-height: 20px;
-  }
-  h1 { font-size: 20px; color: #ffeb3b; margin-bottom: 10px; }
-  .box {
-    background: #1e1e1e;
-    padding: 15px;
-    border-radius: 12px;
-    margin-top: 15px;
-  }
-  input {
-    width: 85%;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #444;
-    background: #2a2a2a;
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-  }
-  button {
-    margin-top: 10px;
-    padding: 10px 18px;
-    border-radius: 8px;
-    border: none;
-    background: #ff9800;
-    color: #000;
-    font-weight: bold;
-    font-family: inherit;
-    cursor: pointer;
-    font-size: 14px;
-  }
-  #counter {
-    margin-top: 15px;
-    font-size: 14px;
-    color: #bbb;
-  }
-  #status {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #4fc3f7;
-    min-height: 18px;
-  }
-  ul {
-    list-style: none;
-    padding: 0;
-    margin-top: 10px;
-  }
-  li {
-    background: #2a2a2a;
-    margin-bottom: 8px;
-    padding: 10px;
-    border-radius: 8px;
+  .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    background: var(--card);
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
   }
-  li.empty {
-    justify-content: center;
-    color: #888;
-    font-size: 13px;
-    background: transparent;
-    border: 1px dashed #444;
-  }
-  li span {
-    max-width: 65%;
-    text-align: right;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  .done {
-    text-decoration: line-through;
-    opacity: 0.5;
-  }
-  .done-btn {
-    background: #4caf50;
-    color: #fff;
-    padding: 5px 10px;
+  .user-box {
     font-size: 12px;
+    color: var(--blue);
+    text-align: right;
+  }
+  .nav-btn {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
     margin-top: 0;
+  }
+  h1 {
+    font-size: 18px;
+    color: var(--accent);
+    margin: 8px 0 4px;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: right;
+  }
+  .card-title {
+    font-size: 14px;
+    color: var(--accent);
+    margin: 0 0 8px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  input, select {
+    width: 100%;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #15192d;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .row-2 {
+    display: flex;
+    gap: 8px;
+  }
+  .row-2 > div { flex: 1; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    border: none;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .btn-primary { background: var(--accent); color: #111; }
+  .btn-blue { background: var(--blue); color: #08131f; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-ghost {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .status-msg {
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--blue);
+    margin: 4px 0;
+  }
+  .budget-bar-wrap {
+    background: #101322;
+    border-radius: 10px;
+    height: 12px;
+    overflow: hidden;
+    margin: 8px 0;
+    border: 1px solid var(--border);
+  }
+  .budget-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #29b6f6, #43a047);
+    width: 0%;
+    transition: width 0.3s;
+  }
+  .budget-bar.over {
+    background: var(--red);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .stat-box {
+    background: var(--card2);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .stat-box b {
+    display: block;
+    font-size: 14px;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .filter-chip {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .filter-chip.active {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+    font-weight: bold;
+  }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li.item-row {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+  }
+  li.item-row.done-row { opacity: 0.65; }
+  .item-info { flex: 1; min-width: 0; }
+  .item-name {
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+  .item-name.done-text { text-decoration: line-through; }
+  .item-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    margin-left: 4px;
+  }
+  .badge-cat { background: #263859; color: #90caf9; }
+  .badge-urgent { background: #4a1c1c; color: #ff8a80; }
+  .item-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     flex-shrink: 0;
   }
-  .copy-btn {
-    background: #00acc1;
-    color: #fff;
-    margin-top: 15px;
-    font-size: 13px;
-    width: 90%;
+  .mini-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+    border-radius: 7px;
+    border: none;
+    font-weight: bold;
   }
-  .clear-btn {
-    background: #e53935;
-    color: #fff;
-    margin-top: 10px;
+  .mini-done { background: var(--green); color: #fff; }
+  .mini-undo { background: #546e7a; color: #fff; }
+  .mini-edit { background: var(--blue); color: #06131f; }
+  .empty-box {
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 18px 10px;
+    color: var(--muted);
     font-size: 13px;
-    width: 90%;
+  }
+  .template-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .template-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: right;
+  }
+  .template-card h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .template-card p {
+    margin: 0 0 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 420px;
+    padding: 14px;
+    text-align: right;
+  }
+  .modal h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 14px;
+    line-height: 1.7;
   }
 </style>
 </head>
 <body>
 
-<div id="userGreeting">در حال اتصال به حساب ایتا...</div>
+<!-- نوار بالا -->
+<div class="top-bar">
+  <div class="user-box" id="userGreeting">در حال اتصال...</div>
+  <button class="nav-btn" onclick="goHome()">🏠 خانه</button>
+</div>
 
-<h1>🛒 چک لیست خرید من</h1>
+<h1>🛒 دستیار هوشمند خرید من</h1>
+<div class="subtitle">لیست خرید + بودجه + دسته‌بندی + قالب‌های آماده</div>
 
-<div class="box">
-  <input id="itemInput" placeholder="نام کالا (چندتا را با کاما جدا کن)...">
-  <br>
-  <button onclick="addItem()">➕ ثبت کالا</button>
-  <div id="status"></div>
-  <div id="counter">۰ کالا باقی مانده</div>
-  <ul id="list"></ul>
-  <button class="copy-btn" onclick="copyList()">📋 کپی لیست برای ارسال در ایتا</button>
-  <br>
-  <button id="clearBtn" class="clear-btn" onclick="clearAll()">🗑 پاک کردن همه</button>
+<!-- ================= صفحه اصلی ================= -->
+<div id="view-home" class="view active">
+  <!-- خلاصه وضعیت و بودجه -->
+  <div class="card">
+    <div class="card-title">
+      <span>💳 وضعیت بودجه و پیشرفت</span>
+      <button class="nav-btn" onclick="navigateTo('budget')">جزئیات 📊</button>
+    </div>
+    <div id="homeBudgetSummary" style="font-size:12px; color:var(--muted);"></div>
+    <div class="budget-bar-wrap">
+      <div id="homeBudgetBar" class="budget-bar"></div>
+    </div>
+    <div class="filters" style="margin-top:8px; margin-bottom:0;">
+      <button class="nav-btn" style="flex:1" onclick="navigateTo('templates')">📋 قالب‌های آماده</button>
+      <button class="nav-btn" style="flex:1" onclick="navigateTo('guide')">ℹ️ راهنما و حریم خصوصی</button>
+    </div>
+  </div>
+
+  <!-- افزودن کالا -->
+  <div class="card">
+    <div class="card-title">➕ افزودن کالای جدید</div>
+    <input id="inputName" placeholder="نام کالا (مثلاً شیر، نان، تخم مرغ)">
+    <div class="row-2">
+      <div>
+        <input id="inputQty" placeholder="تعداد / مقدار (مثلاً ۲ کیلو)">
+      </div>
+      <div>
+        <input id="inputPrice" type="number" inputmode="numeric" placeholder="قیمت تقریبی (تومان)">
+      </div>
+    </div>
+    <div class="row-2">
+      <div>
+        <select id="inputCategory">
+          <option value="لبنیات">لبنیات</option>
+          <option value="نان و غلات">نان و غلات</option>
+          <option value="پروتئین">پروتئین (گوشت، مرغ، تخم مرغ)</option>
+          <option value="میوه و سبزیجات">میوه و سبزیجات</option>
+          <option value="شوینده و بهداشتی">شوینده و بهداشتی</option>
+          <option value="نوشیدنی و تنقلات">نوشیدنی و تنقلات</option>
+          <option value="سایر">سایر</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; background:#15192d; border:1px solid var(--border); border-radius:8px; padding:0 8px; margin-bottom:8px;">
+        <input type="checkbox" id="inputUrgent" style="width:auto; margin:0;">
+        <label for="inputUrgent" style="font-size:12px; color:var(--text);">فوری</label>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addItem()">➕ ثبت در لیست خرید</button>
+    <div id="statusHome" class="status-msg"></div>
+  </div>
+
+  <!-- ابزارهای لیست -->
+  <div class="card">
+    <div class="card-title">📋 لیست خرید شما</div>
+    <input id="searchInput" placeholder="جستجو در کالاها..." oninput="render()">
+    <div class="filters">
+      <button class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">همه</button>
+      <button class="filter-chip" data-filter="remaining" onclick="setFilter('remaining', this)">باقی‌مانده</button>
+      <button class="filter-chip" data-filter="done" onclick="setFilter('done', this)">خریداری‌شده</button>
+      <button class="filter-chip" data-filter="urgent" onclick="setFilter('urgent', this)">فوری</button>
+    </div>
+    <div id="counterLine" style="font-size:12px; color:var(--muted); margin-bottom:8px;"></div>
+    <ul id="itemsList"></ul>
+
+    <button class="btn btn-blue" onclick="copyList()">📤 کپی لیست مرتب برای ارسال در ایتا</button>
+    <div class="row-2" style="margin-top:8px;">
+      <button class="btn btn-ghost" onclick="clearDone()">🧹 پاک کردن خریداری‌شده‌ها</button>
+      <button id="clearAllBtn" class="btn btn-red" onclick="clearAll()">🗑 پاک کردن همه</button>
+    </div>
+    <div id="statusList" class="status-msg"></div>
+  </div>
+</div>
+
+<!-- ================= صفحه قالب‌های آماده ================= -->
+<div id="view-templates" class="view">
+  <div class="card">
+    <div class="card-title">📋 قالب‌های آماده خرید</div>
+    <p style="font-size:12px; color:var(--muted); margin-top:0;">
+      با یک کلیک، اقلام پرکاربرد با دسته‌بندی و قیمت تقریبی به لیست اضافه می‌شوند (اقلام تکراری دوباره اضافه نمی‌شوند).
+    </p>
+    <div class="template-grid" id="templatesContainer"></div>
+  </div>
+</div>
+
+<!-- ================= صفحه بودجه و گزارش ================= -->
+<div id="view-budget" class="view">
+  <div class="card">
+    <div class="card-title">💳 تعیین سقف بودجه خرید</div>
+    <p style="font-size:12px; color:var(--muted); margin-top:0;">
+      بودجه تقریبی این خرید را وارد کنید تا در حین اضافه کردن کالاها، باقی‌مانده بودجه و هشدار عبور از سقف را ببینید. (عدد ۰ یعنی بدون محدودیت بودجه)
+    </p>
+    <input id="budgetInput" type="number" inputmode="numeric" placeholder="مثلاً ۵۰۰۰۰۰ (تومان)">
+    <button class="btn btn-primary" onclick="saveBudget()">💾 ذخیره بودجه</button>
+    <div id="statusBudget" class="status-msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 گزارش کامل خرید</div>
+    <div id="budgetReport"></div>
+  </div>
+</div>
+
+<!-- ================= صفحه راهنما ================= -->
+<div id="view-guide" class="view">
+  <div class="card">
+    <div class="card-title">ℹ️ راهنمای استفاده</div>
+    <p style="font-size:13px; line-height:1.8; color:var(--text);">
+      <b>۱. ثبت کالا:</b> در صفحه اصلی نام کالا، مقدار، قیمت تقریبی و دسته را وارد کنید و روی «ثبت در لیست خرید» بزنید. می‌توانید چند کالا را با کاما (،) یا خط جدید هم‌زمان وارد کنید.<br><br>
+      <b>۲. قالب‌های آماده:</b> از منوی «قالب‌های آماده» خریدهای پرتکرار (هفتگی، صبحانه، مهمانی، شوینده، میوه) را یک‌جا اضافه کنید.<br><br>
+      <b>۳. بودجه:</b> در صفحه «بودجه و گزارش» سقف هزینه را تنظیم کنید تا همیشه بدانید چقدر از بودجه‌تان باقی مانده است.<br><br>
+      <b>۴. تیک زدن و ویرایش:</b> هنگام خرید روی «انجام شد» بزنید تا کالا خط بخورد؛ با «ویرایش» می‌توانید نام، تعداد، قیمت و دسته را عوض کنید.<br><br>
+      <b>۵. اشتراک‌گذاری در ایتا:</b> با دکمه «کپی لیست» متن مرتب با دسته‌بندی و جمع کل کپی می‌شود و می‌توانید در چت خانواده یا دوستان بچسبانید.
+    </p>
+  </div>
+  <div class="card">
+    <div class="card-title">🔒 حریم خصوصی و ورود یکپارچه</div>
+    <p style="font-size:13px; line-height:1.8; color:var(--text);">
+      • برنامک با کیت رسمی ایتا (SDK) و ورود یکپارچه InitData نام کاربر را نمایش می‌دهد و هیچ شماره تلفنی نمی‌گیرد.<br>
+      • تمام لیست خرید و بودجه فقط روی حافظه همین گوشی (localStorage) ذخیره می‌شود و به هیچ سرور خارجی ارسال نمی‌شود.<br>
+      • دکمه بازگشت گوشی در صفحه اصلی مخفی و در صفحات داخلی فعال است تا پیمایش استاندارد باشد.<br>
+      • این برنامک رایگان است و هیچ پرداخت یا فروشی ندارد.
+    </p>
+  </div>
+</div>
+
+<!-- ================= مودال ویرایش کالا ================= -->
+<div id="editModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>✏️ ویرایش کالا</h3>
+    <input id="editName" placeholder="نام کالا">
+    <div class="row-2">
+      <div><input id="editQty" placeholder="مقدار / تعداد"></div>
+      <div><input id="editPrice" type="number" inputmode="numeric" placeholder="قیمت (تومان)"></div>
+    </div>
+    <select id="editCategory">
+      <option value="لبنیات">لبنیات</option>
+      <option value="نان و غلات">نان و غلات</option>
+      <option value="پروتئین">پروتئین</option>
+      <option value="میوه و سبزیجات">میوه و سبزیجات</option>
+      <option value="شوینده و بهداشتی">شوینده و بهداشتی</option>
+      <option value="نوشیدنی و تنقلات">نوشیدنی و تنقلات</option>
+      <option value="سایر">سایر</option>
+    </select>
+    <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
+      <input type="checkbox" id="editUrgent" style="width:auto; margin:0;">
+      <label for="editUrgent" style="font-size:12px;">فوری</label>
+    </div>
+    <div class="row-2">
+      <button class="btn btn-green" onclick="saveEdit()">ذخیره تغییرات</button>
+      <button class="btn btn-ghost" onclick="closeEditModal(true)">انصراف</button>
+    </div>
+    <button class="btn btn-red" style="margin-top:8px;" onclick="deleteEditingItem()">🗑 حذف این کالا</button>
+  </div>
+</div>
+
+<div class="footer-note">
+  🔒 اطلاعات شما فقط روی گوشی خودتان ذخیره می‌شود.<br>
+  ساخته‌شده با کیت توسعه رسمی ایتا (Eitaa WebApp SDK)
 </div>
 
 <script>
-// --- ۱. راه‌اندازی ورود یکپارچه با ایتا (InitData) ---
-let storageKey = "myList_v4_guest";
+// ================== ۱. اتصال به SDK ایتا و InitData ==================
+let webApp = null;
+try {
+  if (window.Eitaa && window.Eitaa.WebApp) {
+    webApp = window.Eitaa.WebApp;
+    if (typeof webApp.ready === "function") webApp.ready();
+  }
+} catch (e) {}
 
-function initEitaaUser() {
+let storageKey = "smart_shop_v5_guest";
+let userNameDisplay = "کاربر مهمان";
+
+function initUser() {
+  const el = document.getElementById("userGreeting");
   try {
-    const webApp = window.Eitaa && window.Eitaa.WebApp ? window.Eitaa.WebApp : null;
-    const greeting = document.getElementById("userGreeting");
-
-    if (webApp) {
-      if (typeof webApp.ready === "function") {
-        webApp.ready();
-      }
-
-      const user = webApp.initDataUnsafe && webApp.initDataUnsafe.user;
-
-      if (user && user.id) {
-        const firstName = user.first_name || "کاربر";
-        const lastName = user.last_name ? (" " + user.last_name) : "";
-        greeting.textContent = "سلام، " + firstName + lastName + " 👋 (ورود خودکار با ایتا)";
-        storageKey = "myList_v4_" + String(user.id);
+    if (webApp && webApp.initDataUnsafe && webApp.initDataUnsafe.user) {
+      const u = webApp.initDataUnsafe.user;
+      if (u.id) {
+        const fn = u.first_name || "کاربر";
+        const ln = u.last_name ? (" " + u.last_name) : "";
+        userNameDisplay = fn + ln;
+        el.textContent = "سلام، " + userNameDisplay + " 👋";
+        storageKey = "smart_shop_v5_" + String(u.id);
         return;
       }
     }
-
-    greeting.textContent = "کاربر مهمان (برای ورود خودکار، برنامک را داخل ایتا باز کنید)";
+    el.textContent = "کاربر مهمان (ورود خودکار داخل ایتا)";
   } catch (e) {
-    const greeting = document.getElementById("userGreeting");
-    if (greeting) greeting.textContent = "کاربر مهمان";
+    if (el) el.textContent = "کاربر مهمان";
   }
 }
 
-// --- ۲. ذخیره و بازیابی اطلاعات ---
-let items = [];
+// ================== ۲. داده‌ها ==================
+let state = {
+  budget: 0,
+  items: []
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.items)) {
+        state = {
+          budget: Number(parsed.budget) || 0,
+          items: parsed.items
+        };
+      }
+    }
+  } catch (e) {
+    state = { budget: 0, items: [] };
+  }
+}
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch (e) {}
+}
+
+// ================== ۳. ابزارها ==================
+function toFa(n) {
+  return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+}
+
+function formatMoney(num) {
+  const n = Math.round(Number(num) || 0);
+  return toFa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + " تومان";
+}
+
+function showMsg(id, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => {
+    if (el.textContent === text) el.textContent = "";
+  }, 3500);
+}
+
+let currentFilter = "all";
+let editingIndex = -1;
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  render();
+}
+
+// ================== ۴. ناوبری صفحات و BackButton ==================
+let currentView = "home";
+
+function syncBackButton() {
+  try {
+    if (!webApp || !webApp.BackButton) return;
+    const modalOpen = document.getElementById("editModal").classList.contains("open");
+    if (modalOpen || currentView !== "home") {
+      webApp.BackButton.show();
+    } else {
+      webApp.BackButton.hide();
+    }
+  } catch (e) {}
+}
+
+function renderView() {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = document.getElementById("view-" + currentView);
+  if (target) target.classList.add("active");
+  syncBackButton();
+}
+
+function navigateTo(view) {
+  if (view === currentView) return;
+  currentView = view;
+  try {
+    history.pushState({ view: view }, "", "#" + view);
+  } catch (e) {}
+  renderView();
+  if (view === "budget") renderBudgetView();
+}
+
+function goHome() {
+  if (currentView === "home") return;
+  currentView = "home";
+  try {
+    history.pushState({ view: "home" }, "", "#home");
+  } catch (e) {}
+  renderView();
+}
+
+function handleBack() {
+  const modal = document.getElementById("editModal");
+  if (modal.classList.contains("open")) {
+    closeEditModal(false);
+    return;
+  }
+  if (currentView !== "home") {
+    currentView = "home";
+    renderView();
+    return;
+  }
+  syncBackButton();
+}
+
 try {
-  items = JSON.parse(localStorage.getItem(storageKey)) || [];
-} catch (e) {
-  items = [];
+  if (webApp && webApp.BackButton) {
+    webApp.BackButton.onClick(handleBack);
+    webApp.BackButton.hide();
+  }
+} catch (e) {}
+
+window.addEventListener("popstate", () => {
+  const modal = document.getElementById("editModal");
+  if (modal.classList.contains("open")) {
+    closeEditModal(false);
+    return;
+  }
+  const hash = (window.location.hash || "").replace("#", "");
+  if (["home", "templates", "budget", "guide"].includes(hash)) {
+    currentView = hash;
+  } else {
+    currentView = "home";
+  }
+  renderView();
+});
+
+// ================== ۵. افزودن کالا ==================
+function addItem() {
+  const nameEl = document.getElementById("inputName");
+  const qtyEl = document.getElementById("inputQty");
+  const priceEl = document.getElementById("inputPrice");
+  const catEl = document.getElementById("inputCategory");
+  const urgentEl = document.getElementById("inputUrgent");
+
+  const raw = nameEl.value.trim();
+  if (!raw) {
+    showMsg("statusHome", "لطفاً نام کالا را وارد کنید");
+    return;
+  }
+
+  const parts = raw.split(/[,،\n]+/).map(s => s.trim()).filter(Boolean);
+  let added = 0, skipped = 0;
+
+  parts.forEach(name => {
+    const exists = state.items.some(it => it.name.trim() === name);
+    if (exists) {
+      skipped++;
+    } else {
+      state.items.push({
+        name: name,
+        qty: parts.length === 1 ? qtyEl.value.trim() : "",
+        price: parts.length === 1 ? (Number(priceEl.value) || 0) : 0,
+        category: catEl.value || "سایر",
+        urgent: parts.length === 1 ? urgentEl.checked : false,
+        done: false
+      });
+      added++;
+    }
+  });
+
+  nameEl.value = "";
+  qtyEl.value = "";
+  priceEl.value = "";
+  urgentEl.checked = false;
+
+  persist();
+  render();
+  renderBudgetView();
+
+  if (added > 0 && skipped === 0) {
+    showMsg("statusHome", toFa(added) + " کالا با موفقیت اضافه شد ✅");
+  } else if (added > 0) {
+    showMsg("statusHome", toFa(added) + " اضافه شد؛ " + toFa(skipped) + " تکراری بود");
+  } else {
+    showMsg("statusHome", "این کالا از قبل در لیست وجود دارد");
+  }
+}
+
+// ================== ۶. تیک، حذف، پاکسازی ==================
+function toggleDone(index) {
+  state.items[index].done = !state.items[index].done;
+  persist();
+  render();
+  renderBudgetView();
+}
+
+function clearDone() {
+  const before = state.items.length;
+  state.items = state.items.filter(it => !it.done);
+  const removed = before - state.items.length;
+  if (removed === 0) {
+    showMsg("statusList", "کالای خریداری‌شده‌ای وجود ندارد");
+    return;
+  }
+  persist();
+  render();
+  renderBudgetView();
+  showMsg("statusList", toFa(removed) + " کالای خریداری‌شده حذف شد 🧹");
 }
 
 let confirmClear = false;
 let clearTimer = null;
 
-function toFa(num) {
-  return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
-}
-
-function showStatus(msg) {
-  const el = document.getElementById("status");
-  el.textContent = msg;
-  setTimeout(() => {
-    if (el.textContent === msg) el.textContent = "";
-  }, 3000);
-}
-
-function save() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(items));
-  } catch (e) {}
-  render();
-}
-
-function addItem() {
-  const input = document.getElementById("itemInput");
-  const raw = input.value.trim();
-  if (raw === "") {
-    showStatus("لطفاً نام کالا را بنویسید");
-    return;
-  }
-
-  const parts = raw.split(/[,،\n]+/).map(s => s.trim()).filter(s => s !== "");
-  let added = 0;
-  let skipped = 0;
-
-  parts.forEach(name => {
-    const exists = items.some(it => it.name === name);
-    if (exists) {
-      skipped++;
-    } else {
-      items.push({ name: name, done: false });
-      added++;
-    }
-  });
-
-  input.value = "";
-  save();
-
-  if (added > 0 && skipped === 0) {
-    showStatus(toFa(added) + " کالا اضافه شد ✅");
-  } else if (added > 0 && skipped > 0) {
-    showStatus(toFa(added) + " کالا اضافه شد؛ " + toFa(skipped) + " مورد تکراری بود");
-  } else {
-    showStatus("این کالا از قبل در لیست وجود دارد");
-  }
-}
-
-function toggleDone(index) {
-  items[index].done = !items[index].done;
-  save();
-}
-
 function clearAll() {
-  if (items.length === 0) {
-    showStatus("لیست خالی است");
+  if (state.items.length === 0) {
+    showMsg("statusList", "لیست خالی است");
     return;
   }
-
-  const btn = document.getElementById("clearBtn");
-
+  const btn = document.getElementById("clearAllBtn");
   if (!confirmClear) {
     confirmClear = true;
     btn.textContent = "مطمئنی؟ دوباره بزن";
@@ -254,34 +732,56 @@ function clearAll() {
     clearTimer = setTimeout(() => {
       confirmClear = false;
       btn.textContent = "🗑 پاک کردن همه";
-    }, 3000);
+    }, 3500);
     return;
   }
-
   confirmClear = false;
   clearTimeout(clearTimer);
   btn.textContent = "🗑 پاک کردن همه";
-  items = [];
-  save();
-  showStatus("لیست پاک شد");
+  state.items = [];
+  persist();
+  render();
+  renderBudgetView();
+  showMsg("statusList", "کل لیست پاک شد");
 }
 
+// ================== ۷. کپی لیست برای ایتا ==================
 function copyList() {
-  if (items.length === 0) {
-    showStatus("لیست برای کپی خالی است");
+  if (state.items.length === 0) {
+    showMsg("statusList", "لیست برای کپی خالی است");
     return;
   }
 
-  let text = "🛒 لیست خرید من:\n";
-  items.forEach(it => {
-    text += (it.done ? "✅ " : "⬜ ") + it.name + "\n";
+  const byCat = {};
+  state.items.forEach(it => {
+    const c = it.category || "سایر";
+    if (!byCat[c]) byCat[c] = [];
+    byCat[c].push(it);
   });
-  let rem = items.filter(it => !it.done).length;
-  text += "\nتعداد باقی‌مانده: " + toFa(rem);
+
+  let text = "🛒 لیست خرید من (دستیار هوشمند):\n";
+  Object.keys(byCat).forEach(cat => {
+    text += "\n📌 " + cat + ":\n";
+    byCat[cat].forEach(it => {
+      const mark = it.done ? "✅" : (it.urgent ? "❗" : "⬜");
+      const q = it.qty ? (" (" + it.qty + ")") : "";
+      const p = it.price > 0 ? (" - " + formatMoney(it.price)) : "";
+      text += mark + " " + it.name + q + p + "\n";
+    });
+  });
+
+  const totalPrice = state.items.reduce((s, it) => s + (Number(it.price) || 0), 0);
+  const remainingCount = state.items.filter(it => !it.done).length;
+  text += "\n🔢 باقی‌مانده: " + toFa(remainingCount) + " قلم";
+  if (totalPrice > 0) text += "\n💰 جمع تقریبی: " + formatMoney(totalPrice);
+  if (state.budget > 0) {
+    const rem = state.budget - totalPrice;
+    text += "\n💳 بودجه: " + formatMoney(state.budget) + " | " + (rem >= 0 ? "باقی‌مانده: " : "اضافه‌برداشت: ") + formatMoney(Math.abs(rem));
+  }
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
-      showStatus("لیست کپی شد؛ در چت ایتا بچسبانید ✅");
+      showMsg("statusList", "لیست کپی شد؛ در چت ایتا بچسبانید ✅");
     }).catch(() => fallbackCopy(text));
   } else {
     fallbackCopy(text);
@@ -295,79 +795,307 @@ function fallbackCopy(text) {
   ta.select();
   try {
     document.execCommand("copy");
-    showStatus("لیست کپی شد؛ در چت ایتا بچسبانید ✅");
+    showMsg("statusList", "لیست کپی شد؛ در چت ایتا بچسبانید ✅");
   } catch (e) {
-    showStatus("کپی انجام نشد");
+    showMsg("statusList", "کپی انجام نشد");
   }
   document.body.removeChild(ta);
 }
 
+// ================== ۸. رندر لیست و بودجه ==================
 function render() {
-  const ul = document.getElementById("list");
+  const ul = document.getElementById("itemsList");
   ul.innerHTML = "";
 
-  let remaining = 0;
-  items.forEach(it => {
-    if (!it.done) remaining++;
-  });
-  document.getElementById("counter").textContent = toFa(remaining) + " کالا باقی مانده";
+  const q = (document.getElementById("searchInput").value || "").trim();
+  const total = state.items.length;
+  const doneCount = state.items.filter(it => it.done).length;
+  const remaining = total - doneCount;
+  const totalCost = state.items.reduce((s, it) => s + (Number(it.price) || 0), 0);
 
-  if (items.length === 0) {
-    const li = document.createElement("li");
-    li.className = "empty";
-    li.textContent = "لیست شما خالی است؛ اولین کالا را اضافه کنید.";
-    ul.appendChild(li);
+  document.getElementById("counterLine").textContent =
+    "کل: " + toFa(total) + " | خریداری‌شده: " + toFa(doneCount) + " | باقی‌مانده: " + toFa(remaining) + " | جمع تقریبی: " + formatMoney(totalCost);
+
+  // خلاصه بودجه در خانه
+  const homeSum = document.getElementById("homeBudgetSummary");
+  const homeBar = document.getElementById("homeBudgetBar");
+  if (state.budget > 0) {
+    const pct = Math.min(100, Math.round((totalCost / state.budget) * 100));
+    const rem = state.budget - totalCost;
+    homeSum.textContent = "بودجه: " + formatMoney(state.budget) + " | هزینه فعلی: " + formatMoney(totalCost) + " | " + (rem >= 0 ? "باقی‌مانده: " + formatMoney(rem) : "⚠️ اضافه‌برداشت: " + formatMoney(Math.abs(rem)));
+    homeBar.style.width = pct + "%";
+    homeBar.classList.toggle("over", rem < 0);
+  } else {
+    homeSum.textContent = "بودجه‌ای تعیین نشده (برای تنظیم به بخش بودجه بروید) | هزینه فعلی: " + formatMoney(totalCost);
+    homeBar.style.width = "0%";
+    homeBar.classList.remove("over");
+  }
+
+  let list = state.items.map((it, idx) => ({ it, idx }));
+  if (currentFilter === "remaining") list = list.filter(x => !x.it.done);
+  if (currentFilter === "done") list = list.filter(x => x.it.done);
+  if (currentFilter === "urgent") list = list.filter(x => x.it.urgent && !x.it.done);
+  if (q) {
+    list = list.filter(x => x.it.name.includes(q) || (x.it.category || "").includes(q));
+  }
+
+  if (list.length === 0) {
+    const div = document.createElement("div");
+    div.className = "empty-box";
+    div.textContent = total === 0
+      ? "لیست شما خالی است؛ اولین کالا را اضافه کنید یا از قالب‌های آماده استفاده کنید."
+      : "موردی با این فیلتر یا جستجو پیدا نشد.";
+    ul.appendChild(div);
     return;
   }
 
-  items.forEach((item, i) => {
+  list.forEach(({ it, idx }) => {
     const li = document.createElement("li");
-    const spanClass = item.done ? "done" : "";
-    const btnLabel = item.done ? "برگردون ↺" : "انجام شد ✔";
-    li.innerHTML = `<span class="${spanClass}">${item.name}</span> <button class="done-btn" onclick="toggleDone(${i})">${btnLabel}</button>`;
+    li.className = "item-row" + (it.done ? " done-row" : "");
+
+    const metaParts = [];
+    if (it.qty) metaParts.push("مقدار: " + it.qty);
+    if (it.price > 0) metaParts.push("قیمت: " + formatMoney(it.price));
+
+    const badges =
+      `<span class="badge badge-cat">${it.category || "سایر"}</span>` +
+      (it.urgent ? `<span class="badge badge-urgent">فوری</span>` : "");
+
+    li.innerHTML = `
+      <div class="item-info">
+        <div class="item-name ${it.done ? "done-text" : ""}">${escapeHtml(it.name)}</div>
+        <div class="item-meta">${badges}${metaParts.length ? "<br>" + metaParts.join(" | ") : ""}</div>
+      </div>
+      <div class="item-actions">
+        <button class="mini-btn ${it.done ? "mini-undo" : "mini-done"}" onclick="toggleDone(${idx})">${it.done ? "برگردون ↺" : "انجام شد ✔"}</button>
+        <button class="mini-btn mini-edit" onclick="openEditModal(${idx})">ویرایش ✏️</button>
+      </div>
+    `;
     ul.appendChild(li);
   });
 }
 
-// --- ۳. مدیریت دکمه بازگشت ایتا (BackButton) ---
-function setupEitaaBackButton() {
-  try {
-    if (window.Eitaa && window.Eitaa.WebApp) {
-      const webApp = window.Eitaa.WebApp;
-
-      if (typeof webApp.ready === "function") {
-        webApp.ready();
-      }
-
-      if (webApp.BackButton) {
-        // در صفحه اصلی (تک صفحه‌ای) دکمه بازگشت مخفی است تا برنامک بسته شود
-        webApp.BackButton.hide();
-
-        webApp.BackButton.onClick(() => {
-          if (window.history.length > 1) {
-            window.history.back();
-          } else if (typeof webApp.close === "function") {
-            webApp.close();
-          }
-        });
-      }
-    }
-  } catch (e) {
-    // در مرورگر عادی خطا ندهد
-  }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
 }
 
-document.getElementById("itemInput").addEventListener("keydown", function(e) {
+function renderBudgetView() {
+  const inp = document.getElementById("budgetInput");
+  if (inp && document.activeElement !== inp) {
+    inp.value = state.budget > 0 ? String(state.budget) : "";
+  }
+
+  const report = document.getElementById("budgetReport");
+  const total = state.items.length;
+  const doneItems = state.items.filter(it => it.done);
+  const remItems = state.items.filter(it => !it.done);
+  const totalCost = state.items.reduce((s, it) => s + (Number(it.price) || 0), 0);
+  const doneCost = doneItems.reduce((s, it) => s + (Number(it.price) || 0), 0);
+  const remCost = totalCost - doneCost;
+  const pct = total > 0 ? Math.round((doneItems.length / total) * 100) : 0;
+
+  let budgetHtml = "";
+  if (state.budget > 0) {
+    const remBudget = state.budget - totalCost;
+    budgetHtml = `
+      <div class="budget-bar-wrap"><div class="budget-bar ${remBudget < 0 ? "over" : ""}" style="width:${Math.min(100, Math.round((totalCost / state.budget) * 100))}%"></div></div>
+      <div style="font-size:12px; margin-bottom:8px; color:${remBudget < 0 ? "#ff8a80" : "#90caf9"};">
+        بودجه کل: ${formatMoney(state.budget)} | جمع هزینه تقریبی: ${formatMoney(totalCost)} | ${remBudget >= 0 ? "باقی‌مانده: " + formatMoney(remBudget) : "اضافه‌برداشت: " + formatMoney(Math.abs(remBudget))}
+      </div>
+    `;
+  } else {
+    budgetHtml = `<div style="font-size:12px; color:var(--muted); margin-bottom:8px;">هنوز بودجه‌ای تعیین نکرده‌اید. جمع هزینه تقریبی فعلی: ${formatMoney(totalCost)}</div>`;
+  }
+
+  report.innerHTML = budgetHtml + `
+    <div class="stats-grid">
+      <div class="stat-box">تعداد کل اقلام<b>${toFa(total)}</b></div>
+      <div class="stat-box">خریداری‌شده<b>${toFa(doneItems.length)}</b></div>
+      <div class="stat-box">باقی‌مانده<b>${toFa(remItems.length)}</b></div>
+      <div class="stat-box">درصد پیشرفت<b>${toFa(pct)}٪</b></div>
+      <div class="stat-box">هزینه اقلام تیک‌خورده<b>${formatMoney(doneCost)}</b></div>
+      <div class="stat-box">هزینه اقلام باقی‌مانده<b>${formatMoney(remCost)}</b></div>
+    </div>
+  `;
+}
+
+function saveBudget() {
+  const val = Number(document.getElementById("budgetInput").value) || 0;
+  state.budget = Math.max(0, val);
+  persist();
+  render();
+  renderBudgetView();
+  showMsg("statusBudget", state.budget > 0 ? "بودجه ذخیره شد ✅" : "محدودیت بودجه برداشته شد");
+}
+
+// ================== ۹. قالب‌های آماده ==================
+const PRESETS = [
+  {
+    title: "🛍 خرید هفتگی پایه",
+    desc: "شیر، نان، تخم‌مرغ، پنیر، ماست، برنج با قیمت تقریبی",
+    items: [
+      { name: "شیر", qty: "۲ لیتر", price: 35000, category: "لبنیات" },
+      { name: "نان", qty: "۱ بسته", price: 15000, category: "نان و غلات" },
+      { name: "تخم مرغ", qty: "۱ شانه", price: 75000, category: "پروتئین" },
+      { name: "پنیر", qty: "۴۰۰ گرم", price: 55000, category: "لبنیات" },
+      { name: "ماست", qty: "۱ کیلو", price: 45000, category: "لبنیات" },
+      { name: "برنج", qty: "۲ کیلو", price: 180000, category: "نان و غلات" }
+    ]
+  },
+  {
+    title: "🍳 اقلام صبحانه",
+    desc: "نان، پنیر، کره، مربا، چای، عسل",
+    items: [
+      { name: "نان سنگک", qty: "۲ عدد", price: 20000, category: "نان و غلات" },
+      { name: "پنیر", qty: "۴۰۰ گرم", price: 55000, category: "لبنیات" },
+      { name: "کره", qty: "۱۰۰ گرم", price: 40000, category: "لبنیات" },
+      { name: "مربا", qty: "۱ شیشه", price: 45000, category: "نان و غلات" },
+      { name: "چای", qty: "۱ بسته", price: 90000, category: "نوشیدنی و تنقلات" },
+      { name: "عسل", qty: "۵۰۰ گرم", price: 120000, category: "نان و غلات" }
+    ]
+  },
+  {
+    title: "🎉 پذیرایی و مهمانی",
+    desc: "نوشابه، آبمیوه، شیرینی، میوه، تنقلات",
+    items: [
+      { name: "نوشابه", qty: "۲ بطری", price: 60000, category: "نوشیدنی و تنقلات" },
+      { name: "آبمیوه", qty: "۲ لیتر", price: 85000, category: "نوشیدنی و تنقلات" },
+      { name: "شیرینی", qty: "۱ کیلو", price: 180000, category: "نوشیدنی و تنقلات" },
+      { name: "میوه فصل", qty: "۳ کیلو", price: 150000, category: "میوه و سبزیجات" },
+      { name: "آجیل و تخمه", qty: "۵۰۰ گرم", price: 160000, category: "نوشیدنی و تنقلات" }
+    ]
+  },
+  {
+    title: "🧼 شوینده و نظافت منزل",
+    desc: "مایع ظرفشویی، پودر لباسشویی، دستمال، سفیدکننده",
+    items: [
+      { name: "مایع ظرفشویی", qty: "۱ عدد", price: 65000, category: "شوینده و بهداشتی" },
+      { name: "پودر لباسشویی", qty: "۱ بسته", price: 95000, category: "شوینده و بهداشتی" },
+      { name: "دستمال کاغذی", qty: "۳ بسته", price: 75000, category: "شوینده و بهداشتی" },
+      { name: "سفیدکننده", qty: "۱ گالن", price: 50000, category: "شوینده و بهداشتی" },
+      { name: "کیسه زباله", qty: "۱ رول", price: 40000, category: "شوینده و بهداشتی" }
+    ]
+  },
+  {
+    title: "🍎 میوه و سبزیجات",
+    desc: "سیب، موز، گوجه، خیار، پیاز، سیب‌زمینی",
+    items: [
+      { name: "سیب", qty: "۲ کیلو", price: 80000, category: "میوه و سبزیجات" },
+      { name: "موز", qty: "۱ کیلو", price: 75000, category: "میوه و سبزیجات" },
+      { name: "گوجه", qty: "۲ کیلو", price: 50000, category: "میوه و سبزیجات" },
+      { name: "خیار", qty: "۲ کیلو", price: 50000, category: "میوه و سبزیجات" },
+      { name: "پیاز", qty: "۲ کیلو", price: 40000, category: "میوه و سبزیجات" },
+      { name: "سیب‌زمینی", qty: "۳ کیلو", price: 60000, category: "میوه و سبزیجات" }
+    ]
+  }
+];
+
+function renderTemplates() {
+  const c = document.getElementById("templatesContainer");
+  c.innerHTML = "";
+  PRESETS.forEach((p, idx) => {
+    const div = document.createElement("div");
+    div.className = "template-card";
+    div.innerHTML = `
+      <h4>${p.title}</h4>
+      <p>${p.desc}</p>
+      <button class="btn btn-primary" onclick="applyTemplate(${idx})">➕ افزودن این قالب به لیست</button>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function applyTemplate(idx) {
+  const preset = PRESETS[idx];
+  let added = 0, skipped = 0;
+  preset.items.forEach(newItem => {
+    const exists = state.items.some(it => it.name.trim() === newItem.name.trim());
+    if (exists) {
+      skipped++;
+    } else {
+      state.items.push({
+        name: newItem.name,
+        qty: newItem.qty || "",
+        price: Number(newItem.price) || 0,
+        category: newItem.category || "سایر",
+        urgent: false,
+        done: false
+      });
+      added++;
+    }
+  });
+  persist();
+  render();
+  renderBudgetView();
+  currentView = "home";
+  renderView();
+  showMsg("statusHome", toFa(added) + " کالا از قالب اضافه شد ✅" + (skipped > 0 ? " (" + toFa(skipped) + " تکراری بود)" : ""));
+}
+
+// ================== ۱۰. ویرایش کالا (مودال) ==================
+function openEditModal(index) {
+  editingIndex = index;
+  const it = state.items[index];
+  if (!it) return;
+  document.getElementById("editName").value = it.name || "";
+  document.getElementById("editQty").value = it.qty || "";
+  document.getElementById("editPrice").value = it.price > 0 ? String(it.price) : "";
+  document.getElementById("editCategory").value = it.category || "سایر";
+  document.getElementById("editUrgent").checked = !!it.urgent;
+  document.getElementById("editModal").classList.add("open");
+  syncBackButton();
+}
+
+function closeEditModal(fromUi) {
+  document.getElementById("editModal").classList.remove("open");
+  editingIndex = -1;
+  syncBackButton();
+}
+
+function saveEdit() {
+  if (editingIndex < 0 || !state.items[editingIndex]) return;
+  const name = document.getElementById("editName").value.trim();
+  if (!name) return;
+  const it = state.items[editingIndex];
+  it.name = name;
+  it.qty = document.getElementById("editQty").value.trim();
+  it.price = Number(document.getElementById("editPrice").value) || 0;
+  it.category = document.getElementById("editCategory").value || "سایر";
+  it.urgent = document.getElementById("editUrgent").checked;
+  persist();
+  closeEditModal(true);
+  render();
+  renderBudgetView();
+  showMsg("statusList", "کالا ویرایش شد ✅");
+}
+
+function deleteEditingItem() {
+  if (editingIndex < 0 || !state.items[editingIndex]) return;
+  state.items.splice(editingIndex, 1);
+  persist();
+  closeEditModal(true);
+  render();
+  renderBudgetView();
+  showMsg("statusList", "کالا حذف شد");
+}
+
+// ================== ۱۱. اجرای اولیه ==================
+document.getElementById("inputName").addEventListener("keydown", function(e) {
   if (e.key === "Enter") {
     e.preventDefault();
     addItem();
   }
 });
 
-// --- اجرای اولیه ---
-initEitaaUser();
-setupEitaaBackButton();
+initUser();
+loadState();
+renderTemplates();
+renderBudgetView();
 render();
+renderView();
+syncBackButton();
 </script>
 </body>
 </html>
