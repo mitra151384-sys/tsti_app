@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<!-- v5.1 -->
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دستیار هوشمند خرید من</title>
 
-<!-- کیت توسعه رسمی ایتا -->
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 
 <style>
@@ -28,7 +26,7 @@
     background: var(--bg);
     color: var(--text);
     margin: 0;
-    padding: 14px 12px 85px;
+    padding: 14px 12px 105px;
     text-align: center;
     overflow-x: hidden;
   }
@@ -252,7 +250,6 @@
     font-size: 11px;
     color: var(--muted);
   }
-  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -261,7 +258,7 @@
     align-items: center;
     justify-content: center;
     padding: 16px;
-    z-index: 1000;
+    z-index: 100000;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
@@ -278,7 +275,6 @@
     font-size: 15px;
     color: var(--accent);
   }
-  /* Bottom Navigation */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -288,8 +284,8 @@
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-around;
-    padding: 6px 4px;
-    z-index: 900;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    z-index: 9999999;
   }
   .nav-item {
     flex: 1;
@@ -316,6 +312,15 @@
     margin-top: 12px;
     line-height: 1.7;
   }
+  /* مخفی کردن نشان Netlify */
+  netlify-badge,
+  [id*="netlify-badge"],
+  [class*="netlify-badge"],
+  a[href*="netlify.com"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
 </style>
 </head>
 <body>
@@ -328,7 +333,6 @@
 <h1>🛒 دستیار هوشمند خرید من</h1>
 <div class="subtitle">لیست خرید + کنترل بودجه + دسته‌بندی + قالب‌های آماده</div>
 
-<!-- ================= صفحه اصلی ================= -->
 <div id="view-home" class="view active">
   <div class="card">
     <div class="card-title">
@@ -345,12 +349,8 @@
     <div class="card-title">➕ افزودن کالای جدید</div>
     <input id="inputName" placeholder="نام کالا (مثلاً شیر، نان، تخم مرغ)">
     <div class="row-2">
-      <div>
-        <input id="inputQty" placeholder="مقدار (مثلاً ۲ کیلو)">
-      </div>
-      <div>
-        <input id="inputPrice" type="number" inputmode="numeric" placeholder="قیمت تقریبی (تومان)">
-      </div>
+      <div><input id="inputQty" placeholder="مقدار (مثلاً ۲ کیلو)"></div>
+      <div><input id="inputPrice" type="number" inputmode="numeric" placeholder="قیمت تقریبی (تومان)"></div>
     </div>
     <div class="row-2">
       <div>
@@ -394,7 +394,6 @@
   </div>
 </div>
 
-<!-- ================= صفحه قالب‌ها ================= -->
 <div id="view-templates" class="view">
   <div class="card">
     <div class="card-title">📋 قالب‌های آماده خرید</div>
@@ -405,7 +404,6 @@
   </div>
 </div>
 
-<!-- ================= صفحه بودجه ================= -->
 <div id="view-budget" class="view">
   <div class="card">
     <div class="card-title">💳 تعیین سقف بودجه خرید</div>
@@ -423,7 +421,6 @@
   </div>
 </div>
 
-<!-- ================= صفحه راهنما ================= -->
 <div id="view-guide" class="view">
   <div class="card">
     <div class="card-title">ℹ️ راهنمای استفاده</div>
@@ -446,7 +443,6 @@
   </div>
 </div>
 
-<!-- ================= مودال ویرایش ================= -->
 <div id="editModal" class="modal-backdrop">
   <div class="modal">
     <h3>✏️ ویرایش کالا</h3>
@@ -476,7 +472,6 @@
   </div>
 </div>
 
-<!-- ================= نوار ناوبری پایین ================= -->
 <div class="bottom-nav">
   <button class="nav-item active" id="nav-home" onclick="navigateTo('home')">
     <span class="nav-icon">🏠</span><span>خانه</span>
@@ -498,7 +493,6 @@
 </div>
 
 <script>
-// ================== ۱. SDK ایتا و InitData ==================
 let webApp = null;
 try {
   if (window.Eitaa && window.Eitaa.WebApp) {
@@ -508,7 +502,6 @@ try {
 } catch (e) {}
 
 let storageKey = "smart_shop_v5_guest";
-let userNameDisplay = "کاربر مهمان";
 
 function initUser() {
   const el = document.getElementById("userGreeting");
@@ -518,8 +511,7 @@ function initUser() {
       if (u.id) {
         const fn = u.first_name || "کاربر";
         const ln = u.last_name ? (" " + u.last_name) : "";
-        userNameDisplay = fn + ln;
-        el.textContent = "سلام، " + userNameDisplay + " 👋 (ورود خودکار با ایتا)";
+        el.textContent = "سلام، " + fn + ln + " 👋 (ورود خودکار با ایتا)";
         storageKey = "smart_shop_v5_" + String(u.id);
         return;
       }
@@ -530,7 +522,6 @@ function initUser() {
   }
 }
 
-// ================== ۲. داده‌ها ==================
 let state = { budget: 0, items: [] };
 
 function loadState() {
@@ -553,7 +544,6 @@ function persist() {
   } catch (e) {}
 }
 
-// ================== ۳. ابزارها ==================
 function toFa(n) {
   return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 }
@@ -586,7 +576,6 @@ function setFilter(f, btn) {
   render();
 }
 
-// ================== ۴. ناوبری و BackButton ==================
 let currentView = "home";
 const VALID_VIEWS = ["home", "templates", "budget", "guide"];
 
@@ -681,7 +670,6 @@ window.addEventListener("popstate", (e) => {
   if (view === "budget") renderBudgetView();
 });
 
-// ================== ۵. افزودن کالا ==================
 function addItem() {
   const nameEl = document.getElementById("inputName");
   const qtyEl = document.getElementById("inputQty");
@@ -733,7 +721,6 @@ function addItem() {
   }
 }
 
-// ================== ۶. تیک، حذف، پاکسازی ==================
 function toggleDone(index) {
   state.items[index].done = !state.items[index].done;
   persist();
@@ -784,7 +771,6 @@ function clearAll() {
   showMsg("statusList", "کل لیست پاک شد");
 }
 
-// ================== ۷. کپی لیست ==================
 function copyList() {
   if (state.items.length === 0) {
     showMsg("statusList", "لیست برای کپی خالی است");
@@ -841,7 +827,6 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-// ================== ۸. رندر ==================
 function render() {
   const ul = document.getElementById("itemsList");
   ul.innerHTML = "";
@@ -965,7 +950,6 @@ function saveBudget() {
   showMsg("statusBudget", state.budget > 0 ? "بودجه ذخیره شد ✅" : "محدودیت بودجه برداشته شد");
 }
 
-// ================== ۹. قالب‌های آماده ==================
 const PRESETS = [
   {
     title: "🛍 خرید هفتگی پایه",
@@ -1068,7 +1052,6 @@ function applyTemplate(idx) {
   showMsg("statusHome", toFa(added) + " کالا از قالب اضافه شد ✅" + (skipped > 0 ? " (" + toFa(skipped) + " تکراری بود)" : ""));
 }
 
-// ================== ۱۰. ویرایش کالا ==================
 function openEditModal(index) {
   editingIndex = index;
   const it = state.items[index];
@@ -1122,7 +1105,30 @@ function deleteEditingItem() {
   showMsg("statusList", "کالا حذف شد");
 }
 
-// ================== ۱۱. اجرای اولیه ==================
+function hideNetlifyBadge() {
+  const checkRoot = (root) => {
+    try {
+      root.querySelectorAll("*").forEach(el => {
+        if (el.shadowRoot) checkRoot(el.shadowRoot);
+        const txt = (el.textContent || "").trim();
+        if (txt.includes("Powered by Netlify")) {
+          let p = el;
+          for (let i = 0; i < 8 && p && p !== document.body; i++) {
+            const st = getComputedStyle(p);
+            if (st.position === "fixed" || st.position === "absolute") {
+              p.style.setProperty("display", "none", "important");
+              p.style.setProperty("visibility", "hidden", "important");
+              break;
+            }
+            p = p.parentElement;
+          }
+        }
+      });
+    } catch (e) {}
+  };
+  checkRoot(document);
+}
+
 document.getElementById("inputName").addEventListener("keydown", function(e) {
   if (e.key === "Enter") {
     e.preventDefault();
@@ -1146,6 +1152,9 @@ renderBudgetView();
 render();
 renderView();
 syncBackButton();
+
+hideNetlifyBadge();
+setInterval(hideNetlifyBadge, 500);
 </script>
 </body>
 </html>
