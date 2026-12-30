@@ -27,7 +27,7 @@
     background: var(--bg);
     color: var(--text);
     margin: 0;
-    padding: 14px 12px 85px;
+    padding: 14px 12px 30px;
     text-align: center;
     overflow-x: hidden;
   }
@@ -38,19 +38,29 @@
     background: var(--card);
     padding: 10px 12px;
     border-radius: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     border: 1px solid var(--border);
   }
   .user-box {
     font-size: 12px;
     color: var(--blue);
     text-align: right;
-    flex: 1;
+  }
+  .nav-btn {
+    background: var(--card2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 0;
   }
   h1 {
     font-size: 18px;
     color: var(--accent);
-    margin: 6px 0 4px;
+    margin: 8px 0 4px;
   }
   .subtitle {
     font-size: 12px;
@@ -87,9 +97,15 @@
     font-family: inherit;
     font-size: 13px;
   }
-  .row-2 { display: flex; gap: 8px; }
+  .row-2 {
+    display: flex;
+    gap: 8px;
+  }
   .row-2 > div { flex: 1; }
-  button { font-family: inherit; cursor: pointer; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
   .btn {
     display: inline-block;
     width: 100%;
@@ -129,7 +145,9 @@
     width: 0%;
     transition: width 0.3s;
   }
-  .budget-bar.over { background: var(--red); }
+  .budget-bar.over {
+    background: var(--red);
+  }
   .stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -227,7 +245,6 @@
     padding: 18px 10px;
     color: var(--muted);
     font-size: 13px;
-    text-align: center;
   }
   .template-grid {
     display: grid;
@@ -255,7 +272,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
+    background: rgba(0,0,0,0.7);
     display: none;
     align-items: center;
     justify-content: center;
@@ -277,75 +294,50 @@
     font-size: 15px;
     color: var(--accent);
   }
-  /* Bottom Navigation */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #161a2e;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    padding: 6px 4px;
-    z-index: 900;
-  }
-  .nav-item {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-size: 11px;
-    padding: 6px 2px;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-  }
-  .nav-item.active {
-    color: var(--accent);
-    font-weight: bold;
-    background: rgba(255,179,0,0.1);
-  }
-  .nav-icon { font-size: 16px; }
   .footer-note {
     font-size: 11px;
     color: var(--muted);
-    margin-top: 12px;
+    margin-top: 14px;
     line-height: 1.7;
   }
 </style>
 </head>
 <body>
 
+<!-- نوار بالا -->
 <div class="top-bar">
   <div class="user-box" id="userGreeting">در حال اتصال...</div>
-  <button class="btn btn-ghost" style="width:auto; margin:0; padding:6px 12px;" onclick="goHome()">🏠 خانه</button>
+  <button class="nav-btn" onclick="goHome()">🏠 خانه</button>
 </div>
 
 <h1>🛒 دستیار هوشمند خرید من</h1>
-<div class="subtitle">لیست خرید + کنترل بودجه + دسته‌بندی + قالب‌های آماده</div>
+<div class="subtitle">لیست خرید + بودجه + دسته‌بندی + قالب‌های آماده</div>
 
 <!-- ================= صفحه اصلی ================= -->
 <div id="view-home" class="view active">
+  <!-- خلاصه وضعیت و بودجه -->
   <div class="card">
     <div class="card-title">
       <span>💳 وضعیت بودجه و پیشرفت</span>
-      <button class="btn btn-ghost" style="width:auto; margin:0; padding:5px 10px; font-size:11px;" onclick="navigateTo('budget')">جزئیات 📊</button>
+      <button class="nav-btn" onclick="navigateTo('budget')">جزئیات 📊</button>
     </div>
     <div id="homeBudgetSummary" style="font-size:12px; color:var(--muted);"></div>
     <div class="budget-bar-wrap">
       <div id="homeBudgetBar" class="budget-bar"></div>
     </div>
+    <div class="filters" style="margin-top:8px; margin-bottom:0;">
+      <button class="nav-btn" style="flex:1" onclick="navigateTo('templates')">📋 قالب‌های آماده</button>
+      <button class="nav-btn" style="flex:1" onclick="navigateTo('guide')">ℹ️ راهنما و حریم خصوصی</button>
+    </div>
   </div>
 
+  <!-- افزودن کالا -->
   <div class="card">
     <div class="card-title">➕ افزودن کالای جدید</div>
     <input id="inputName" placeholder="نام کالا (مثلاً شیر، نان، تخم مرغ)">
     <div class="row-2">
       <div>
-        <input id="inputQty" placeholder="مقدار (مثلاً ۲ کیلو)">
+        <input id="inputQty" placeholder="تعداد / مقدار (مثلاً ۲ کیلو)">
       </div>
       <div>
         <input id="inputPrice" type="number" inputmode="numeric" placeholder="قیمت تقریبی (تومان)">
@@ -372,6 +364,7 @@
     <div id="statusHome" class="status-msg"></div>
   </div>
 
+  <!-- ابزارهای لیست -->
   <div class="card">
     <div class="card-title">📋 لیست خرید شما</div>
     <input id="searchInput" placeholder="جستجو در کالاها..." oninput="render()">
@@ -393,7 +386,7 @@
   </div>
 </div>
 
-<!-- ================= صفحه قالب‌ها ================= -->
+<!-- ================= صفحه قالب‌های آماده ================= -->
 <div id="view-templates" class="view">
   <div class="card">
     <div class="card-title">📋 قالب‌های آماده خرید</div>
@@ -404,12 +397,12 @@
   </div>
 </div>
 
-<!-- ================= صفحه بودجه ================= -->
+<!-- ================= صفحه بودجه و گزارش ================= -->
 <div id="view-budget" class="view">
   <div class="card">
     <div class="card-title">💳 تعیین سقف بودجه خرید</div>
     <p style="font-size:12px; color:var(--muted); margin-top:0;">
-      بودجه تقریبی این خرید را وارد کنید تا در حین اضافه کردن کالاها، باقی‌مانده بودجه و هشدار عبور از سقف را ببینید. (عدد ۰ یعنی بدون محدودیت)
+      بودجه تقریبی این خرید را وارد کنید تا در حین اضافه کردن کالاها، باقی‌مانده بودجه و هشدار عبور از سقف را ببینید. (عدد ۰ یعنی بدون محدودیت بودجه)
     </p>
     <input id="budgetInput" type="number" inputmode="numeric" placeholder="مثلاً ۵۰۰۰۰۰ (تومان)">
     <button class="btn btn-primary" onclick="saveBudget()">💾 ذخیره بودجه</button>
@@ -427,25 +420,25 @@
   <div class="card">
     <div class="card-title">ℹ️ راهنمای استفاده</div>
     <p style="font-size:13px; line-height:1.8; color:var(--text);">
-      <b>۱. ثبت کالا:</b> نام کالا، مقدار، قیمت تقریبی و دسته را وارد کنید و «ثبت در لیست خرید» را بزنید. چند کالا را می‌توانید با کاما (،) یا خط جدید هم‌زمان وارد کنید.<br><br>
-      <b>۲. قالب‌های آماده:</b> از منوی پایین به «قالب‌ها» بروید و خریدهای پرتکرار (هفتگی، صبحانه، مهمانی، شوینده، میوه) را یک‌جا اضافه کنید.<br><br>
-      <b>۳. بودجه:</b> در «بودجه» سقف هزینه را تنظیم کنید تا همیشه باقی‌مانده بودجه و درصد پیشرفت را ببینید.<br><br>
-      <b>۴. تیک و ویرایش:</b> هنگام خرید «انجام شد» بزنید تا کالا خط بخورد؛ با «ویرایش» نام، تعداد، قیمت و دسته را عوض کنید.<br><br>
-      <b>۵. اشتراک‌گذاری در ایتا:</b> با «کپی لیست»، متن مرتب با دسته‌بندی و جمع کل کپی می‌شود تا در چت خانواده بچسبانید.
+      <b>۱. ثبت کالا:</b> در صفحه اصلی نام کالا، مقدار، قیمت تقریبی و دسته را وارد کنید و روی «ثبت در لیست خرید» بزنید. می‌توانید چند کالا را با کاما (،) یا خط جدید هم‌زمان وارد کنید.<br><br>
+      <b>۲. قالب‌های آماده:</b> از منوی «قالب‌های آماده» خریدهای پرتکرار (هفتگی، صبحانه، مهمانی، شوینده، میوه) را یک‌جا اضافه کنید.<br><br>
+      <b>۳. بودجه:</b> در صفحه «بودجه و گزارش» سقف هزینه را تنظیم کنید تا همیشه بدانید چقدر از بودجه‌تان باقی مانده است.<br><br>
+      <b>۴. تیک زدن و ویرایش:</b> هنگام خرید روی «انجام شد» بزنید تا کالا خط بخورد؛ با «ویرایش» می‌توانید نام، تعداد، قیمت و دسته را عوض کنید.<br><br>
+      <b>۵. اشتراک‌گذاری در ایتا:</b> با دکمه «کپی لیست» متن مرتب با دسته‌بندی و جمع کل کپی می‌شود و می‌توانید در چت خانواده یا دوستان بچسبانید.
     </p>
   </div>
   <div class="card">
     <div class="card-title">🔒 حریم خصوصی و ورود یکپارچه</div>
     <p style="font-size:13px; line-height:1.8; color:var(--text);">
-      • ورود یکپارچه با InitData ایتا (نمایش نام کاربر) بدون گرفتن شماره تلفن.<br>
-      • تمام لیست و بودجه فقط روی حافظه همین گوشی (localStorage) ذخیره می‌شود.<br>
-      • دکمه بازگشت گوشی در صفحه اصلی مخفی و در صفحات داخلی و پنجره ویرایش فعال است.<br>
-      • رایگان و بدون فروش یا پرداخت.
+      • برنامک با کیت رسمی ایتا (SDK) و ورود یکپارچه InitData نام کاربر را نمایش می‌دهد و هیچ شماره تلفنی نمی‌گیرد.<br>
+      • تمام لیست خرید و بودجه فقط روی حافظه همین گوشی (localStorage) ذخیره می‌شود و به هیچ سرور خارجی ارسال نمی‌شود.<br>
+      • دکمه بازگشت گوشی در صفحه اصلی مخفی و در صفحات داخلی فعال است تا پیمایش استاندارد باشد.<br>
+      • این برنامک رایگان است و هیچ پرداخت یا فروشی ندارد.
     </p>
   </div>
 </div>
 
-<!-- ================= مودال ویرایش ================= -->
+<!-- ================= مودال ویرایش کالا ================= -->
 <div id="editModal" class="modal-backdrop">
   <div class="modal">
     <h3>✏️ ویرایش کالا</h3>
@@ -469,26 +462,10 @@
     </div>
     <div class="row-2">
       <button class="btn btn-green" onclick="saveEdit()">ذخیره تغییرات</button>
-      <button class="btn btn-ghost" onclick="closeEditModal()">انصراف</button>
+      <button class="btn btn-ghost" onclick="closeEditModal(true)">انصراف</button>
     </div>
     <button class="btn btn-red" style="margin-top:8px;" onclick="deleteEditingItem()">🗑 حذف این کالا</button>
   </div>
-</div>
-
-<!-- ================= نوار ناوبری پایین ================= -->
-<div class="bottom-nav">
-  <button class="nav-item active" id="nav-home" onclick="navigateTo('home')">
-    <span class="nav-icon">🏠</span><span>خانه</span>
-  </button>
-  <button class="nav-item" id="nav-templates" onclick="navigateTo('templates')">
-    <span class="nav-icon">📋</span><span>قالب‌ها</span>
-  </button>
-  <button class="nav-item" id="nav-budget" onclick="navigateTo('budget')">
-    <span class="nav-icon">💳</span><span>بودجه</span>
-  </button>
-  <button class="nav-item" id="nav-guide" onclick="navigateTo('guide')">
-    <span class="nav-icon">ℹ️</span><span>راهنما</span>
-  </button>
 </div>
 
 <div class="footer-note">
@@ -497,7 +474,7 @@
 </div>
 
 <script>
-// ================== ۱. SDK ایتا و InitData ==================
+// ================== ۱. اتصال به SDK ایتا و InitData ==================
 let webApp = null;
 try {
   if (window.Eitaa && window.Eitaa.WebApp) {
@@ -518,7 +495,7 @@ function initUser() {
         const fn = u.first_name || "کاربر";
         const ln = u.last_name ? (" " + u.last_name) : "";
         userNameDisplay = fn + ln;
-        el.textContent = "سلام، " + userNameDisplay + " 👋 (ورود خودکار با ایتا)";
+        el.textContent = "سلام، " + userNameDisplay + " 👋";
         storageKey = "smart_shop_v5_" + String(u.id);
         return;
       }
@@ -530,7 +507,10 @@ function initUser() {
 }
 
 // ================== ۲. داده‌ها ==================
-let state = { budget: 0, items: [] };
+let state = {
+  budget: 0,
+  items: []
+};
 
 function loadState() {
   try {
@@ -538,7 +518,10 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.items)) {
-        state = { budget: Number(parsed.budget) || 0, items: parsed.items };
+        state = {
+          budget: Number(parsed.budget) || 0,
+          items: parsed.items
+        };
       }
     }
   } catch (e) {
@@ -556,15 +539,12 @@ function persist() {
 function toFa(n) {
   return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 }
+
 function formatMoney(num) {
   const n = Math.round(Number(num) || 0);
   return toFa(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + " تومان";
 }
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[m]));
-}
+
 function showMsg(id, text) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -585,9 +565,8 @@ function setFilter(f, btn) {
   render();
 }
 
-// ================== ۴. ناوبری و BackButton ==================
+// ================== ۴. ناوبری صفحات و BackButton ==================
 let currentView = "home";
-const VALID_VIEWS = ["home", "templates", "budget", "guide"];
 
 function syncBackButton() {
   try {
@@ -601,55 +580,41 @@ function syncBackButton() {
   } catch (e) {}
 }
 
-function updateNavUI() {
-  VALID_VIEWS.forEach(v => {
-    const btn = document.getElementById("nav-" + v);
-    if (btn) btn.classList.toggle("active", v === currentView);
-  });
-}
-
 function renderView() {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   const target = document.getElementById("view-" + currentView);
   if (target) target.classList.add("active");
-  updateNavUI();
   syncBackButton();
 }
 
-function navigateTo(view, fromPop) {
-  if (!VALID_VIEWS.includes(view)) view = "home";
-  if (view === currentView && !fromPop) {
-    renderView();
-    return;
-  }
+function navigateTo(view) {
+  if (view === currentView) return;
   currentView = view;
-  if (!fromPop) {
-    try {
-      history.pushState({ view: view }, "", "#" + view);
-    } catch (e) {}
-  }
+  try {
+    history.pushState({ view: view }, "", "#" + view);
+  } catch (e) {}
   renderView();
   if (view === "budget") renderBudgetView();
 }
 
 function goHome() {
-  navigateTo("home");
+  if (currentView === "home") return;
+  currentView = "home";
+  try {
+    history.pushState({ view: "home" }, "", "#home");
+  } catch (e) {}
+  renderView();
 }
 
 function handleBack() {
   const modal = document.getElementById("editModal");
   if (modal.classList.contains("open")) {
-    closeEditModal();
+    closeEditModal(false);
     return;
   }
   if (currentView !== "home") {
-    try {
-      if (window.history.state && window.history.state.view && window.history.state.view !== "home") {
-        window.history.back();
-        return;
-      }
-    } catch (e) {}
-    navigateTo("home", true);
+    currentView = "home";
+    renderView();
     return;
   }
   syncBackButton();
@@ -662,22 +627,19 @@ try {
   }
 } catch (e) {}
 
-window.addEventListener("popstate", (e) => {
+window.addEventListener("popstate", () => {
   const modal = document.getElementById("editModal");
   if (modal.classList.contains("open")) {
-    closeEditModal();
+    closeEditModal(false);
     return;
   }
-  let view = "home";
-  if (e.state && VALID_VIEWS.includes(e.state.view)) {
-    view = e.state.view;
+  const hash = (window.location.hash || "").replace("#", "");
+  if (["home", "templates", "budget", "guide"].includes(hash)) {
+    currentView = hash;
   } else {
-    const hash = (window.location.hash || "").replace("#", "");
-    if (VALID_VIEWS.includes(hash)) view = hash;
+    currentView = "home";
   }
-  currentView = view;
   renderView();
-  if (view === "budget") renderBudgetView();
 });
 
 // ================== ۵. افزودن کالا ==================
@@ -783,7 +745,7 @@ function clearAll() {
   showMsg("statusList", "کل لیست پاک شد");
 }
 
-// ================== ۷. کپی لیست ==================
+// ================== ۷. کپی لیست برای ایتا ==================
 function copyList() {
   if (state.items.length === 0) {
     showMsg("statusList", "لیست برای کپی خالی است");
@@ -840,7 +802,7 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-// ================== ۸. رندر ==================
+// ================== ۸. رندر لیست و بودجه ==================
 function render() {
   const ul = document.getElementById("itemsList");
   ul.innerHTML = "";
@@ -854,6 +816,7 @@ function render() {
   document.getElementById("counterLine").textContent =
     "کل: " + toFa(total) + " | خریداری‌شده: " + toFa(doneCount) + " | باقی‌مانده: " + toFa(remaining) + " | جمع تقریبی: " + formatMoney(totalCost);
 
+  // خلاصه بودجه در خانه
   const homeSum = document.getElementById("homeBudgetSummary");
   const homeBar = document.getElementById("homeBudgetBar");
   if (state.budget > 0) {
@@ -863,7 +826,7 @@ function render() {
     homeBar.style.width = pct + "%";
     homeBar.classList.toggle("over", rem < 0);
   } else {
-    homeSum.textContent = "بودجه‌ای تعیین نشده (از منوی بودجه تنظیم کنید) | هزینه فعلی: " + formatMoney(totalCost);
+    homeSum.textContent = "بودجه‌ای تعیین نشده (برای تنظیم به بخش بودجه بروید) | هزینه فعلی: " + formatMoney(totalCost);
     homeBar.style.width = "0%";
     homeBar.classList.remove("over");
   }
@@ -879,12 +842,9 @@ function render() {
   if (list.length === 0) {
     const div = document.createElement("div");
     div.className = "empty-box";
-    if (total === 0) {
-      div.innerHTML = `لیست شما خالی است.<br>اولین کالا را اضافه کنید یا از قالب آماده شروع کنید.<br><br>
-        <button class="btn btn-primary" style="width:auto; padding:8px 14px;" onclick="applyTemplate(0)">⚡ افزودن سریع خرید هفتگی</button>`;
-    } else {
-      div.textContent = "موردی با این فیلتر یا جستجو پیدا نشد.";
-    }
+    div.textContent = total === 0
+      ? "لیست شما خالی است؛ اولین کالا را اضافه کنید یا از قالب‌های آماده استفاده کنید."
+      : "موردی با این فیلتر یا جستجو پیدا نشد.";
     ul.appendChild(div);
     return;
   }
@@ -894,11 +854,11 @@ function render() {
     li.className = "item-row" + (it.done ? " done-row" : "");
 
     const metaParts = [];
-    if (it.qty) metaParts.push("مقدار: " + escapeHtml(it.qty));
+    if (it.qty) metaParts.push("مقدار: " + it.qty);
     if (it.price > 0) metaParts.push("قیمت: " + formatMoney(it.price));
 
     const badges =
-      `<span class="badge badge-cat">${escapeHtml(it.category || "سایر")}</span>` +
+      `<span class="badge badge-cat">${it.category || "سایر"}</span>` +
       (it.urgent ? `<span class="badge badge-urgent">فوری</span>` : "");
 
     li.innerHTML = `
@@ -913,6 +873,12 @@ function render() {
     `;
     ul.appendChild(li);
   });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
 }
 
 function renderBudgetView() {
@@ -1063,11 +1029,12 @@ function applyTemplate(idx) {
   persist();
   render();
   renderBudgetView();
-  navigateTo("home");
+  currentView = "home";
+  renderView();
   showMsg("statusHome", toFa(added) + " کالا از قالب اضافه شد ✅" + (skipped > 0 ? " (" + toFa(skipped) + " تکراری بود)" : ""));
 }
 
-// ================== ۱۰. ویرایش کالا ==================
+// ================== ۱۰. ویرایش کالا (مودال) ==================
 function openEditModal(index) {
   editingIndex = index;
   const it = state.items[index];
@@ -1081,7 +1048,7 @@ function openEditModal(index) {
   syncBackButton();
 }
 
-function closeEditModal() {
+function closeEditModal(fromUi) {
   document.getElementById("editModal").classList.remove("open");
   editingIndex = -1;
   syncBackButton();
@@ -1091,13 +1058,6 @@ function saveEdit() {
   if (editingIndex < 0 || !state.items[editingIndex]) return;
   const name = document.getElementById("editName").value.trim();
   if (!name) return;
-
-  const dup = state.items.some((it, i) => i !== editingIndex && it.name.trim() === name);
-  if (dup) {
-    alert("کالایی با این نام از قبل در لیست وجود دارد.");
-    return;
-  }
-
   const it = state.items[editingIndex];
   it.name = name;
   it.qty = document.getElementById("editQty").value.trim();
@@ -1105,7 +1065,7 @@ function saveEdit() {
   it.category = document.getElementById("editCategory").value || "سایر";
   it.urgent = document.getElementById("editUrgent").checked;
   persist();
-  closeEditModal();
+  closeEditModal(true);
   render();
   renderBudgetView();
   showMsg("statusList", "کالا ویرایش شد ✅");
@@ -1115,7 +1075,7 @@ function deleteEditingItem() {
   if (editingIndex < 0 || !state.items[editingIndex]) return;
   state.items.splice(editingIndex, 1);
   persist();
-  closeEditModal();
+  closeEditModal(true);
   render();
   renderBudgetView();
   showMsg("statusList", "کالا حذف شد");
@@ -1128,15 +1088,6 @@ document.getElementById("inputName").addEventListener("keydown", function(e) {
     addItem();
   }
 });
-
-try {
-  if (!history.state) {
-    history.replaceState({ view: "home" }, "", "#home");
-  } else {
-    const hash = (window.location.hash || "").replace("#", "");
-    if (VALID_VIEWS.includes(hash)) currentView = hash;
-  }
-} catch (e) {}
 
 initUser();
 loadState();
