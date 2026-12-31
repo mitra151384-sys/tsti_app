@@ -1156,5 +1156,44 @@ syncBackButton();
 hideNetlifyBadge();
 setInterval(hideNetlifyBadge, 500);
 </script>
+  <script>
+(async function verifyAndWelcome() {
+  try {
+    if (!window.Eitaa || !window.Eitaa.WebApp) return;
+    const webApp = window.Eitaa.WebApp;
+    const initData = webApp.initData;
+    if (!initData) return;
+
+    let uid = "guest";
+    if (webApp.initDataUnsafe && webApp.initDataUnsafe.user && webApp.initDataUnsafe.user.id) {
+      uid = String(webApp.initDataUnsafe.user.id);
+    }
+
+    const flagKey = "welcome_sent_" + uid;
+    const needWelcome = !localStorage.getItem(flagKey);
+
+    const res = await fetch("https://icy-hat-f4e2.mitra151384.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        initData: initData,
+        welcome: needWelcome
+      })
+    });
+
+    const data = await res.json().catch(() => null);
+    if (data && data.ok && data.verified) {
+      const el = document.getElementById("userGreeting");
+      if (el && data.user) {
+        const name = (data.user.first_name || "") + (data.user.last_name ? " " + data.user.last_name : "");
+        el.textContent = "سلام، " + name.trim() + " 👋 (احراز هویت امن با سرور)";
+      }
+      if (data.welcomeSent) {
+        localStorage.setItem(flagKey, "1");
+      }
+    }
+  } catch (e) {}
+})();
+    </script>
 </body>
 </html>
